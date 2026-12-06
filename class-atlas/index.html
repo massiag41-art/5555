@@ -1,60 +1,73 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e17"><title>KDU DESIGN · CLASS ATLAS</title>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe5">
+<title>우리 반 취향 도감 — KDU DESIGN</title>
 <style>
-:root{--bg:#0b0e17;--card:#171c2b;--line:#333a50;--text:#f6f6fd;--muted:#aeb7ce;--mint:#b6ff64;--pink:#ff77c9;--blue:#7ba9ff;--purple:#a98dff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#292344 0,transparent 40%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Pretendard',sans-serif;line-height:1.55}.wrap{max-width:1160px;margin:auto;padding:34px 22px 70px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.06em}.badge{border:1px solid #4b5268;background:#252b3c;color:var(--mint);padding:8px 14px;border-radius:40px;font-size:12px}
-h1{font-size:clamp(38px,7vw,76px);line-height:1.05;letter-spacing:-.07em;margin:64px 0 18px}h1 span{color:var(--mint)}.intro{color:var(--muted);max-width:680px;font-size:16px;margin:0 0 34px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.person{background:linear-gradient(135deg,#1c2233,#151a27);border:1px solid var(--line);border-radius:22px;padding:22px}.stat small{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:42px;letter-spacing:-.05em}.stat em{font-style:normal;color:var(--mint);font-size:12px}
-.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:45px 0 17px}.head h2{font-size:23px;margin:0}.head p{font-size:13px;color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel h3{margin:0 0 22px;font-size:18px}
-.bars{display:grid;gap:17px}.barrow{display:grid;grid-template-columns:72px 1fr 48px;align-items:center;gap:12px;font-size:13px}.track{height:12px;border-radius:20px;background:#30384b;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--mint);width:var(--w)}.barrow:nth-child(2n) .fill{background:var(--pink)}
-.controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:210px;background:#20273a;border:1px solid #48516a;color:var(--text);border-radius:13px;padding:12px 14px;font-size:14px;outline:none}.search:focus{border-color:var(--mint)}.chip{border:1px solid #4e5771;background:#242c40;border-radius:30px;padding:9px 14px;color:#ebefff;cursor:pointer}.chip.active{background:var(--mint);color:#171b21;border-color:var(--mint);font-weight:800}
-.people{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.person{padding:20px}.personhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.person h3{font-size:20px;margin:0}.region{font-size:11px;color:var(--mint);border:1px solid #47523c;padding:5px 9px;border-radius:30px}.info{display:grid;grid-template-columns:105px 1fr;gap:9px 12px;font-size:13px}.key{color:var(--muted)}.value{color:#f2f3fb;overflow-wrap:anywhere}.value.missing{color:#828da7}.foot{margin-top:44px;border-top:1px solid #3c4255;padding-top:18px;color:var(--muted);font-size:12px}.foot b{color:var(--mint)}
-@media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.people{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.wrap{padding:22px 15px 55px}.stat{padding:18px}.stat strong{font-size:35px}}
-</style></head><body><main class="wrap">
-<header class="top"><div class="brand">✳ KDU / DATA ATLAS</div><div class="badge">DESIGN · CLASS INSIGHTS</div></header>
-<h1>우리들의 이야기를<br><span>한눈에 펼치다.</span></h1>
-<p class="intro">경동대학교 디자인학과 학생들의 취향과 일상, 소중하게 생각하는 것을 모았습니다. 각자의 답변을 살펴보고 우리 반의 공통점과 다양한 개성을 발견해 보세요.</p>
-<section class="stats">
-<div class="stat"><small>전체 응답자</small><strong>15명</strong><em>제공된 PDF 기준</em></div>
-<div class="stat"><small>거주 광역권</small><strong>4곳</strong><em>경기 · 서울 · 강원 · 경남</em></div>
-<div class="stat"><small>여성 응답</small><strong>11명</strong><em>성별 기재 기준</em></div>
-<div class="stat"><small>취미 응답</small><strong>15명</strong><em>모든 학생 응답 기재</em></div>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap');
+:root{--paper:#f4efe5;--ink:#25241f;--muted:#77736b;--orange:#f06b43;--blue:#a9c8d8;--yellow:#f1d36d;--green:#b8c8a5;--pink:#e7b9b2;--line:#d9d1c4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Gowun Dodum',sans-serif}
+.page{max-width:1240px;margin:auto;padding:30px 30px 80px}
+.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:5px 0 16px;font:12px 'DM Mono',monospace;letter-spacing:.08em}
+.mast strong{font:700 14px 'Gowun Dodum';letter-spacing:0}.issue{color:var(--muted)}
+.hero{padding:62px 0 45px;display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:end}
+.kicker{font:12px 'DM Mono',monospace;color:var(--orange);letter-spacing:.13em;margin-bottom:18px}
+h1{font:700 clamp(48px,8vw,100px)/.98 'Gowun Batang',serif;letter-spacing:-.075em;margin:0}
+h1 span{color:var(--orange);white-space:nowrap}
+.intro{font-size:15px;line-height:1.9;color:#5e5a53;max-width:330px;margin:0 0 5px}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:58px}
+.metric{padding:17px 20px 19px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.metric b{font:500 30px 'DM Mono',monospace}.metric span{font-size:12px;color:var(--orange);margin-left:5px}
+.sectionline{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}.sectionline h2{font:700 27px 'Gowun Batang',serif;margin:0;letter-spacing:-.04em}.sectionline p{font:11px 'DM Mono',monospace;color:var(--muted);margin:0}
+.people{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.person{position:relative;min-height:258px;padding:22px 22px 20px;border:1px solid rgba(37,36,31,.13);border-radius:4px;background:#fffdf8;overflow:hidden;transition:transform .2s}
+.person:nth-child(5n+1){background:#e8eff0}.person:nth-child(5n+2){background:#f5e6d8}.person:nth-child(5n+3){background:#f2e8b9}.person:nth-child(5n+4){background:#e6eadf}.person:nth-child(5n){background:#f0dfdc}
+.person:after{content:attr(data-no);position:absolute;right:13px;top:7px;font:500 45px 'DM Mono',monospace;color:rgba(37,36,31,.09);letter-spacing:-.08em}
+.personhead{display:flex;align-items:center;gap:12px;position:relative;z-index:1;margin-bottom:17px}
+.avatar{width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font:16px 'Gowun Batang',serif;flex:none}
+.person h3{font:700 21px 'Gowun Batang',serif;margin:0}.region{font:10px 'DM Mono',monospace;color:#68645b;margin-top:3px}
+.details{border-top:1px solid rgba(37,36,31,.18);padding-top:13px;display:grid;grid-template-columns:75px 1fr;gap:8px 10px;font-size:13px;line-height:1.65}
+.label{color:#777066;font-size:11px;padding-top:2px}.answer{font-weight:600;overflow-wrap:anywhere}.hobbyblock{margin-top:15px;padding-top:13px;border-top:1px dashed rgba(37,36,31,.25)}
+.hobbytitle{font:11px 'DM Mono',monospace;letter-spacing:.06em;color:#6c675e;margin-bottom:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;padding:5px 9px;border:1px solid rgba(37,36,31,.24);border-radius:30px;background:rgba(255,255,255,.38)}
+.note{margin-top:50px;padding:18px 0;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;line-height:1.8}.note strong{color:var(--ink);font:12px 'DM Mono',monospace}
+@media(max-width:900px){.people{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .8fr}}
+@media(max-width:620px){.page{padding:18px 16px 55px}.hero{grid-template-columns:1fr;padding:46px 0 30px;gap:20px}h1{font-size:58px}.intro{max-width:100%}.summary{grid-template-columns:repeat(2,1fr);margin-bottom:42px}.metric:nth-child(2){border-right:0}.metric:nth-child(-n+2){border-bottom:1px solid var(--line)}.people{grid-template-columns:1fr}.person{min-height:0}.sectionline{align-items:start;gap:10px;flex-direction:column}.note{flex-direction:column}}
+</style></head>
+<body><main class="page">
+<header class="mast"><strong>KDU DESIGN / CLASS ARCHIVE</strong><span class="issue">VOL. 01 — 2026</span></header>
+<section class="hero"><div><div class="kicker">A LITTLE BOOK OF US · 3RD YEAR</div><h1>우리 반의<br><span>취향 도감.</span></h1></div><p class="intro">누군가의 취미를 알고, 소중하게 여기는 것을 들여다보면 조금 더 가까워집니다. 우리 반 15명의 작은 취향과 이야기를 한 페이지에 모았습니다.</p></section>
+<section class="summary">
+<div class="metric"><small>함께한 사람들</small><b id="total">15</b><span>PEOPLE</span></div>
+<div class="metric"><small>서로 다른 거주 지역</small><b id="regions">4</b><span>AREAS</span></div>
+<div class="metric"><small>취미가 적힌 사람</small><b id="hobbyCount">15</b><span>HOBBIES</span></div>
+<div class="metric"><small>프로필 항목</small><b>04</b><span>DETAILS</span></div>
 </section>
-<div class="head"><h2>01 / 거주 지역</h2><p>상세 동 주소는 제외하고 시·구 단위로 표시</p></div>
-<section class="grid">
-<article class="panel"><h3>📍 광역권별 분포</h3><div id="regions" class="bars"></div></article>
-<article class="panel"><h3>✨ 우리들의 취향</h3><div id="hobbies" class="bars"></div><p style="color:var(--muted);font-size:12px;margin:18px 0 0">취미는 PDF에 적힌 표현을 그대로 사용했습니다. 여러 취미를 적은 경우 각각의 관심사로 볼 수 있습니다.</p></article>
-</section>
-<div class="head"><h2>02 / 학생별 프로필</h2><p>이름 검색 · 지역 필터</p></div>
-<div class="controls"><input id="search" class="search" type="search" placeholder="이름 또는 취미 검색..." aria-label="이름 또는 취미 검색"><button class="chip active" data-region="전체">전체</button><button class="chip" data-region="경기">경기</button><button class="chip" data-region="서울">서울</button><button class="chip" data-region="강원">강원</button><button class="chip" data-region="경남">경남</button></div>
-<section id="people" class="people" aria-live="polite"></section>
-<footer class="foot"><b>KDU DESIGN · CLASS ATLAS</b><br>자료 출처: 사용자가 제공한 학생 응답 PDF. 주소는 개인정보 보호를 위해 시·구 단위로 축약했습니다. 성별 등 원본에서 확인이 어려운 항목은 ‘미기재’로 표시했습니다.</footer>
-</main><script>
+<div class="sectionline"><h2>한 사람씩, 천천히</h2><p>15 PEOPLE / PERSONAL NOTES</p></div>
+<section class="people" id="people"></section>
+<footer class="note"><div><strong>KDU DESIGN — CLASS ARCHIVE</strong><br>우리 반의 일상과 취향을 기록한 작은 아카이브.</div><div>자료: 제공된 학생 정보 PDF<br>개인정보 보호를 위해 거주지는 시·구 단위로만 표기했습니다.</div></footer>
+</main>
+<script>
 const people=[
-{name:"박종석",region:"경기",city:"의정부시",hobby:"일렉기타, 영화감상",cherish:"나",gender:"미기재"},
-{name:"박준영",region:"경기",city:"의정부시",hobby:"피파",cherish:"김보라",gender:"미기재"},
-{name:"강민서",region:"서울",city:"노원구",hobby:"쿠리만쥬 인형 구매, 영화 시청, 음악 감상",cherish:"엄마",gender:"여자"},
-{name:"박정빈",region:"경남",city:"거제시",hobby:"노래듣기",cherish:"나 ^.....^",gender:"여자"},
-{name:"김나림",region:"경기",city:"동두천시",hobby:"그림, 음악, 운동, 애니",cherish:"나라고 나",gender:"미기재"},
-{name:"김보라",region:"경기",city:"의정부시",hobby:"공포 보기",cherish:"김복돌",gender:"여자"},
-{name:"김승기",region:"경기",city:"구리시",hobby:"네줄기타",cherish:"바로바로 나!",gender:"남자"},
-{name:"문민희",region:"경기",city:"남양주시",hobby:"게임",cherish:"가족, 망고, 여름",gender:"여자"},
-{name:"민제희",region:"강원",city:"춘천시",hobby:"게임, 운동, 기깔나게 자기",cherish:"가족들, 이연우",gender:"미기재"},
-{name:"윤수아",region:"서울",city:"송파구",hobby:"기타, 애니, 음악듣기",cherish:"동생",gender:"여자"},
-{name:"이지민",region:"경기",city:"하남시",hobby:"독서",cherish:"가족",gender:"여자"},
-{name:"정유림",region:"서울",city:"동대문구",hobby:"콘서트 관람",cherish:"우리 엄마, 이성열 미모",gender:"여자"},
-{name:"최윤영",region:"서울",city:"도봉구",hobby:"음악 감상 및 연주(통기타&일렉)",cherish:"엄마",gender:"여자"},
-{name:"최윤지",region:"경기",city:"포천시",hobby:"우쿨렐레, 뜨개질",cherish:"건강",gender:"여자"},
-{name:"신단하",region:"경기",city:"의정부시",hobby:"위시 사랑하기",cherish:"동생",gender:"여자"}
+{name:"박종석",region:"경기 · 의정부시",hobbies:["일렉기타","영화감상"],cherish:"나",gender:"미기재"},
+{name:"박준영",region:"경기 · 의정부시",hobbies:["피파"],cherish:"김보라",gender:"미기재"},
+{name:"강민서",region:"서울 · 노원구",hobbies:["쿠리만쥬 인형 구매","영화 시청","음악 감상"],cherish:"엄마",gender:"여자"},
+{name:"박정빈",region:"경남 · 거제시",hobbies:["노래듣기"],cherish:"나 ^.....^",gender:"여자"},
+{name:"김나림",region:"경기 · 동두천시",hobbies:["그림","음악","운동","애니"],cherish:"나라고 나",gender:"미기재"},
+{name:"김보라",region:"경기 · 의정부시",hobbies:["공포 보기"],cherish:"김복돌",gender:"여자"},
+{name:"김승기",region:"경기 · 구리시",hobbies:["네줄기타"],cherish:"바로바로 나!",gender:"남자"},
+{name:"문민희",region:"경기 · 남양주시",hobbies:["게임"],cherish:"가족, 망고, 여름",gender:"여자"},
+{name:"민제희",region:"강원 · 춘천시",hobbies:["게임","운동","기깔나게 자기"],cherish:"가족들, 이연우",gender:"미기재"},
+{name:"윤수아",region:"서울 · 송파구",hobbies:["기타","애니","음악듣기"],cherish:"동생",gender:"여자"},
+{name:"이지민",region:"경기 · 하남시",hobbies:["독서"],cherish:"가족",gender:"여자"},
+{name:"정유림",region:"서울 · 동대문구",hobbies:["콘서트 관람"],cherish:"우리 엄마, 이성열 미모",gender:"여자"},
+{name:"최윤영",region:"서울 · 도봉구",hobbies:["음악 감상 및 연주","통기타","일렉"],cherish:"엄마",gender:"여자"},
+{name:"최윤지",region:"경기 · 포천시",hobbies:["우쿨렐레","뜨개질"],cherish:"건강",gender:"여자"},
+{name:"신단하",region:"경기 · 의정부시 신곡동",hobbies:["위시 사랑하기"],cherish:"동생",gender:"여자"}
 ];
-const regionOrder=["경기","서울","강원","경남"];
-document.getElementById("regions").innerHTML=regionOrder.map((r,i)=>{const n=people.filter(p=>p.region===r).length;return '<div class="barrow"><b>'+r+'</b><div class="track"><div class="fill" style="--w:'+(n/15*100)+'%"></div></div><span>'+n+'명</span></div>'}).join("");
-const hobbyGroups=[["음악·악기",6],["영화·애니·영상",4],["게임",3],["운동",2],["그림·공예",2],["독서",1],["기타 취미",4]];
-document.getElementById("hobbies").innerHTML=hobbyGroups.map(([n,v])=>'<div class="barrow"><b>'+n+'</b><div class="track"><div class="fill" style="--w:'+(v/15*100)+'%"></div></div><span>'+v+'명</span></div>').join("");
-let selected="전체";
-function render(){const q=document.getElementById("search").value.trim().toLowerCase();const list=people.filter(p=>(selected==="전체"||p.region===selected)&&[p.name,p.hobby,p.cherish,p.city].join(" ").toLowerCase().includes(q));document.getElementById("people").innerHTML=list.map(p=>'<article class="person"><div class="personhead"><h3>'+p.name+'</h3><span class="region">'+p.region+' · '+p.city+'</span></div><div class="info"><span class="key">취미</span><span class="value">'+p.hobby+'</span><span class="key">거주 지역</span><span class="value">'+p.region+' '+p.city+'</span><span class="key">가장 아끼는 것</span><span class="value">'+p.cherish+'</span><span class="key">성별</span><span class="value '+(p.gender==="미기재"?"missing":"")+'">'+p.gender+'</span></div></article>').join("")||'<div class="panel" style="grid-column:1/-1;color:var(--muted)">검색 결과가 없습니다.</div>'}
-document.getElementById("search").addEventListener("input",render);
-document.querySelectorAll("[data-region]").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.region;document.querySelectorAll("[data-region]").forEach(x=>x.classList.toggle("active",x===b));render()}));
-render();
+const areaCount=new Set(people.map(p=>p.region.split(" · ")[0])).size;
+document.getElementById("total").textContent=people.length;
+document.getElementById("regions").textContent=areaCount;
+document.getElementById("hobbyCount").textContent=people.filter(p=>p.hobbies.length).length;
+document.getElementById("people").innerHTML=people.map((p,i)=>'<article class="person" data-no="'+String(i+1).padStart(2,"0")+'"><div class="personhead"><div class="avatar">'+p.name.slice(0,1)+'</div><div><h3>'+p.name+'</h3><div class="region">'+p.region+'</div></div></div><div class="details"><span class="label">거주 지역</span><span class="answer">'+p.region+'</span><span class="label">가장 아끼는 것</span><span class="answer">'+p.cherish+'</span><span class="label">성별</span><span class="answer">'+p.gender+'</span></div><div class="hobbyblock"><div class="hobbytitle">MY HOBBIES / 나의 취미</div><div class="tags">'+p.hobbies.map(h=>'<span class="tag">'+h+'</span>').join("")+'</div></div></article>').join("");
 </script></body></html>
