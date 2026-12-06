@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b0e17"><title>KDU DESIGN · CLASS ATLAS</title>
+<style>
+:root{--bg:#0b0e17;--card:#171c2b;--line:#333a50;--text:#f6f6fd;--muted:#aeb7ce;--mint:#b6ff64;--pink:#ff77c9;--blue:#7ba9ff;--purple:#a98dff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#292344 0,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,'Pretendard',sans-serif;line-height:1.55}
+.wrap{max-width:1160px;margin:auto;padding:34px 22px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.06em}.badge{border:1px solid #4b5268;background:#252b3c;color:var(--mint);padding:8px 14px;border-radius:40px;font-size:12px}
+h1{font-size:clamp(38px,7vw,76px);line-height:1.05;letter-spacing:-.07em;margin:64px 0 18px}h1 span{color:var(--mint)}.intro{color:var(--muted);max-width:680px;font-size:16px;margin:0 0 34px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.stat,.panel,.student{background:linear-gradient(135deg,#1c2233,#151a27);border:1px solid var(--line);border-radius:22px;padding:22px}.stat small{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:42px;letter-spacing:-.05em}.stat em{font-style:normal;color:var(--mint);font-size:12px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:45px 0 17px}.head h2{font-size:23px;margin:0}.head p{font-size:13px;color:var(--muted);margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel h3{margin:0 0 22px;font-size:18px}.barlist{display:grid;gap:17px}.barrow{display:grid;grid-template-columns:90px 1fr 48px;align-items:center;gap:12px;font-size:13px}.track{height:12px;border-radius:20px;background:#30384b;overflow:hidden}.fill{height:100%;border-radius:20px;background:var(--mint);width:var(--w)}.barrow:nth-child(2n) .fill{background:var(--pink)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:18px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.search{flex:1;min-width:210px;background:#20273a;border:1px solid #48516a;color:var(--text);border-radius:13px;padding:12px 14px;font-size:14px;outline:none}.search:focus{border-color:var(--mint)}
+.chip{border:1px solid #4e5771;background:#242c40;border-radius:30px;padding:10px 15px;color:#ebefff;cursor:pointer}.chip.active{background:var(--mint);color:#171b21;border-color:var(--mint);font-weight:800}
+.students{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.student{padding:19px 20px}.studenttop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.student h3{font-size:19px;margin:0}.count{font-size:11px;color:var(--mint);border:1px solid #47523c;padding:5px 9px;border-radius:30px}.links{display:flex;gap:8px;flex-wrap:wrap}.link{font-size:12px;text-decoration:none;color:#e9edff;border:1px solid #424b63;background:#222a3d;padding:8px 10px;border-radius:10px;transition:.2s}.link:hover{border-color:var(--mint);color:var(--mint);transform:translateY(-1px)}.link.primary{border-color:#526b3b;color:var(--mint)}.empty{color:#828da7;font-size:12px;padding:5px 0}.foot{margin-top:44px;border-top:1px solid #3c4255;padding-top:18px;color:var(--muted);font-size:12px}.foot b{color:var(--mint)}
+@media(max-width:780px){.stats{grid-template-columns:repeat(2,1fr)}.grid,.students{grid-template-columns:1fr}.head{align-items:start;flex-direction:column}.wrap{padding:22px 15px 55px}.stat{padding:18px}.stat strong{font-size:35px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="brand">✳ KDU / DATA ATLAS</div><div class="badge">DESIGN · CLASS DIRECTORY</div></header>
+<h1>우리의 작업을<br><span>한곳에 모으다.</span></h1>
+<p class="intro">경동대학교 디자인학과의 GitHub와 웹 프로젝트를 한눈에 살펴보는 클래스 아틀라스. 이름을 검색하거나 프로젝트 유형별로 필터링해 각 페이지를 방문해 보세요.</p>
+<section class="stats" aria-label="프로젝트 통계">
+<div class="stat"><small>전체 학생</small><strong id="total">15</strong><em>PDF 명단 기준</em></div>
+<div class="stat"><small>GitHub 프로필</small><strong id="githubCount">15</strong><em>프로필 링크</em></div>
+<div class="stat"><small>제출 페이지</small><strong id="pageCount">14</strong><em>GitHub Pages 주소</em></div>
+<div class="stat"><small>추가 프로젝트</small><strong id="extraCount">0</strong><em>인물지도 · AI Studio 등</em></div>
+</section>
+<div class="head"><h2>01 / 링크 현황</h2><p>PDF에 기재된 공개 프로젝트 링크 기준</p></div>
+<section class="grid">
+<article class="panel"><h3>🔗 링크 제출 현황</h3><div id="bars" class="barlist"></div><div class="legend"><span><i class="dot" style="background:var(--mint)"></i>링크가 기재된 학생</span><span><i class="dot" style="background:#30384b"></i>미기재</span></div></article>
+<article class="panel"><h3>🧭 둘러보기 안내</h3><p style="color:var(--muted);font-size:14px;margin:0 0 13px">학생 카드에서 원하는 링크를 선택하면 새 탭으로 이동합니다.</p><div class="links"><span class="link primary">GitHub 프로필</span><span class="link">제출 페이지</span><span class="link">추가 프로젝트</span></div><p style="color:var(--muted);font-size:12px;margin:18px 0 0">※ 원본 PDF에 주소가 없는 항목은 임의로 만들지 않고 ‘미등록’으로 표시합니다.</p></article>
+</section>
+<div class="head"><h2>02 / 학생별 프로젝트</h2><p>이름 검색 · 링크 유형 필터</p></div>
+<div class="controls"><input id="search" class="search" type="search" placeholder="학생 이름 검색..." aria-label="학생 이름 검색"><button class="chip active" data-filter="all">전체</button><button class="chip" data-filter="page">제출 페이지 있음</button><button class="chip" data-filter="extra">추가 프로젝트 있음</button></div>
+<section id="students" class="students" aria-live="polite"></section>
+<footer class="foot"><b>KDU DESIGN · CLASS ATLAS</b><br>자료 출처: 사용자가 제공한 ‘깃허브 주소 입력표’ PDF. 공개 프로젝트 주소만 수록했으며, 인스타그램·상세 주소·성별·개인적인 응답은 제외했습니다.</footer>
+</main>
+<script>
+const students = [
+{name:"박종석",github:"https://github.com/John02-design",page:"https://john02-design.github.io/1234/",extra:[["인물지도","https://john02-design.github.io/class-map/"],["추가 프로젝트","https://john02-design.github.io/class-map-2/"]]},
+{name:"박준영",github:"https://github.com/alex60796-bot",page:"https://alex60796-bot.github.io/dkssudgktpdy/",extra:[["인물지도","https://alex60796-bot.github.io/12121212/"],["추가 프로젝트","https://alex60796-bot.github.io/131313131/"],["수정 링크","https://alex60796-bot.github.io/14141414/"]]},
+{name:"강민서",github:"https://github.com/rlverms",page:"https://rlverms.github.io/rlverms/",extra:[["인물지도","https://rlverms.github.io/kurimanzu/"],["추가 프로젝트","https://rlverms.github.io/Google-Studio-AI/"]]},
+{name:"박정빈",github:"https://github.com/ImSAKUYAmyfriendisRYO",page:"https://imsakuyamyfriendisryo.github.io/-/",extra:[["인물지도","https://imsakuyamyfriendisryo.github.io/univ/"],["추가 프로젝트","https://imsakuyamyfriendisryo.github.io/univ3.0/"]]},
+{name:"김나림",github:"https://github.com/nalimgim947",page:"https://nalimgim947.github.io/narim/",extra:[["인물지도","https://nalimgim947.github.io/narim3/"],["추가 프로젝트","https://nalimgim947.github.io/narim7/"],["수정 링크","https://nalimgim947.github.io/narim7/"]]},
+{name:"김보라",github:"https://github.com/KIMBORA050411",page:"https://kimbora050411.github.io/050411/",extra:[["인물지도","https://kimbora050411.github.io/1111/"],["추가 프로젝트","https://kimbora050411.github.io/3333/"]]},
+{name:"김승기",github:"https://github.com/Seung7l",page:"https://seung7l.github.io/DoSiMoonWhaSulGye/",extra:[["인물지도","https://seung7l.github.io/1117/"],["추가 프로젝트","https://seung7l.github.io/1117-Google/"]]},
+{name:"문민희",github:"https://github.com/massiag41-art",page:"https://massiag41-art.github.io/1233/",extra:[["추가 프로젝트","https://massiag41-art.github.io/551/"]]},
+{name:"민제희",github:"https://github.com/alfmekfn5",page:"https://alfmekfn5.github.io/555/",extra:[["인물지도","https://alfmekfn5.github.io/data-atlas/"],["추가 프로젝트","https://alfmekfn5.github.io/data-atlas/kdu-design-3rd-year-map.html"],["수정 링크","https://alfmekfn5.github.io/data-atlas/kdu-design-final.html"]]},
+{name:"윤수아",github:"https://github.com/tndk0512-ux",page:"https://tndk0512-ux.github.io/index/",extra:[["인물지도","https://tndk0512-ux.github.io/index/"],["추가 프로젝트","https://tndk0512-ux.github.io/index/"]]},
+{name:"이지민",github:"https://github.com/leejimin0",page:"https://leejimin0.github.io/ezym/",extra:[["인물지도","https://leejimin0.github.io/ezy1/"],["추가 프로젝트","https://leejimin0.github.io/ezy2/"]]},
+{name:"정유림",github:"https://github.com/yourrime0502-afk",page:"",extra:[["인물지도","https://yourrime0502-afk.github.io/kdu1/"],["추가 프로젝트","https://yourrime0502-afk.github.io/kdu1/kyungdong_class_data_atlas.html"]]},
+{name:"최윤영",github:"https://github.com/usagi030dd",page:"https://usagi030dd.github.io/samples/",extra:[["인물지도","https://usagi030dd.github.io/1117/"],["추가 프로젝트","https://usagi030dd.github.io/1127_2/"]]},
+{name:"최윤지",github:"https://github.com/choiyg1105-cloud",page:"https://choiyg1105-cloud.github.io/save/",extra:[["인물지도","https://choiyg1105-cloud.github.io/data/"],["추가 프로젝트","https://choiyg1105-cloud.github.io/gooooo/"],["수정 링크","https://choiyg1105-cloud.github.io/GOO2/"],["추가 프로젝트","https://choiyg1105-cloud.github.io/camping-map/"]]},
+{name:"신단하",github:"https://github.com/danhaaaa",page:"https://danhaaaa.github.io/sakuya/",extra:[["인물지도","https://danhaaaa.github.io/ourmap2026/"],["추가 프로젝트","https://danhaaaa.github.io/ourmap2026_google/"]]}
+];
+const extraCount=students.reduce((s,x)=>s+x.extra.length,0);
+document.getElementById("total").textContent=students.length;
+document.getElementById("githubCount").textContent=students.filter(x=>x.github).length;
+document.getElementById("pageCount").textContent=students.filter(x=>x.page).length;
+document.getElementById("extraCount").textContent=extraCount;
+const categories=[["GitHub 프로필",students.filter(x=>x.github).length],["제출 페이지",students.filter(x=>x.page).length],["추가 프로젝트",students.filter(x=>x.extra.length).length]];
+document.getElementById("bars").innerHTML=categories.map(([label,n])=>'<div class="barrow"><b>'+label+'</b><div class="track"><div class="fill" style="--w:'+(n/students.length*100)+'%"></div></div><span>'+n+'/'+students.length+'</span></div>').join("");
+let filter="all";
+function render(){const q=document.getElementById("search").value.trim().toLowerCase();const list=students.filter(s=>s.name.toLowerCase().includes(q)&&(filter==="all"||(filter==="page"&&s.page)||(filter==="extra"&&s.extra.length)));document.getElementById("students").innerHTML=list.map(s=>'<article class="student"><div class="studenttop"><h3>'+s.name+'</h3><span class="count">'+(1+(s.page?1:0)+s.extra.length)+' LINKS</span></div><div class="links"><a class="link primary" href="'+s.github+'" target="_blank" rel="noopener">GitHub ↗</a>'+(s.page?'<a class="link" href="'+s.page+'" target="_blank" rel="noopener">제출 페이지 ↗</a>':'<span class="empty">제출 페이지 미등록</span>')+s.extra.map(([label,url])=>'<a class="link" href="'+url+'" target="_blank" rel="noopener">'+label+' ↗</a>').join("")+'</div></article>').join("")||'<div class="panel" style="grid-column:1/-1;color:var(--muted)">검색 결과가 없습니다.</div>'}
+document.getElementById("search").addEventListener("input",render);
+document.querySelectorAll("[data-filter]").forEach(b=>b.addEventListener("click",()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));render()}));
+render();
+</script></body></html>
