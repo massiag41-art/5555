@@ -4,7 +4,24 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="경찰청 범죄 발생 장소별 통계를 시각화하는 인포그래픽 리포트">
 <title>WHERE CRIME HAPPENS — 범죄 발생 장소 통계 리포트</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js">
+async function autoLoadOfficialData(){
+  try{
+    const response=await fetch('./crime_places_2025.csv.gz.b64');
+    if(!response.ok) throw new Error('통계 파일을 불러오지 못했습니다.');
+    const encoded=(await response.text()).trim();
+    const bytes=Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const csv=await new Response(stream).text();
+    load(parseCSV(csv));
+    $('status').textContent='2025년 경찰청 통계 자동 로드 완료 · '+raw.length+'개 항목';
+  }catch(error){
+    $('status').textContent='통계 자동 로드 실패 · CSV 파일을 직접 불러오세요';
+    console.error(error);
+  }
+}
+autoLoadOfficialData();
+</script>
 <style>
 :root{--bg:#f5f4ef;--paper:#fffefa;--ink:#20231f;--muted:#777b72;--line:#deded5;--red:#d64a37;--red2:#f1a18e;--yellow:#e7c65b;--blue:#557c91;--green:#718b76;--black:#252823}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Pretendard,"Noto Sans KR",sans-serif;letter-spacing:-.035em}
