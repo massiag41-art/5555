@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4efe5"><title>우리의 거리 지도 — KDU DESIGN</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Gowun+Dodum&family=Gowun+Batang:wght@400;700&display=swap');
+:root{--paper:#f4efe5;--ink:#25241f;--muted:#77736b;--orange:#f06b43;--blue:#a9c8d8;--yellow:#f1d36d;--green:#b8c8a5;--pink:#e7b9b2;--line:#d9d1c4}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Gowun Dodum',sans-serif}.page{max-width:1240px;margin:auto;padding:30px 30px 80px}
+.mast{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:5px 0 16px;font:12px 'DM Mono',monospace;letter-spacing:.08em}.mast strong{font:700 14px 'Gowun Dodum';letter-spacing:0}.issue{color:var(--muted)}
+.hero{padding:58px 0 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:end}.kicker{font:12px 'DM Mono',monospace;color:var(--orange);letter-spacing:.13em;margin-bottom:18px}h1{font:700 clamp(48px,8vw,94px)/.98 'Gowun Batang',serif;letter-spacing:-.075em;margin:0}h1 span{color:var(--orange)}.intro{font-size:15px;line-height:1.9;color:#5e5a53;max-width:360px;margin:0}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);margin-bottom:48px}.metric{padding:16px 20px;border-right:1px solid var(--line)}.metric:last-child{border:0}.metric small{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}.metric b{font:500 29px 'DM Mono',monospace}.metric span{font-size:12px;color:var(--orange);margin-left:5px}
+.section{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 17px}.section h2{font:700 27px 'Gowun Batang',serif;margin:0}.section p{font:11px 'DM Mono',monospace;color:var(--muted);margin:0}
+.mapwrap{border:1px solid #d3cabc;background:#e8e4d9;padding:9px;border-radius:5px}.maphead{display:flex;justify-content:space-between;padding:10px 12px 13px;font-size:12px;color:#625e56}.maphead b{color:var(--ink)}#map{height:520px;width:100%;border-radius:3px;background:#e5e1d7}.leaflet-container{font-family:'Gowun Dodum',sans-serif}.leaflet-popup-content-wrapper{border-radius:4px;background:#fffdf8}.leaflet-popup-content{margin:12px 15px;line-height:1.7}.pin{width:27px;height:27px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--orange);border:3px solid #fffdf8;box-shadow:0 2px 8px #0003}.pin span{display:block;transform:rotate(45deg);font:10px 'DM Mono';color:white;text-align:center;line-height:21px}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:12px 12px 5px;font-size:11px;color:#68645b}.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.mapnote{font-size:11px;color:var(--muted);line-height:1.7;margin:11px 2px 0}.profiles{margin-top:55px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#fffdf8;border:1px solid rgba(37,36,31,.13);border-radius:4px;padding:20px;min-height:230px;position:relative}.card:nth-child(5n+1){background:#e8eff0}.card:nth-child(5n+2){background:#f5e6d8}.card:nth-child(5n+3){background:#f2e8b9}.card:nth-child(5n+4){background:#e6eadf}.card:nth-child(5n){background:#f0dfdc}.cardtop{display:flex;align-items:center;gap:11px;margin-bottom:15px}.avatar{width:39px;height:39px;border-radius:50%;background:var(--ink);color:white;display:grid;place-items:center;font:16px 'Gowun Batang';flex:none}.card h3{font:700 20px 'Gowun Batang';margin:0}.place{font:10px 'DM Mono';color:#68645b;margin-top:3px}.dist{margin-left:auto;text-align:right;font:500 16px 'DM Mono';color:var(--orange);white-space:nowrap}.dist small{display:block;font:10px 'Gowun Dodum';color:#77736b}.info{display:grid;grid-template-columns:75px 1fr;gap:7px 9px;border-top:1px solid #25241f2b;padding-top:13px;font-size:12px;line-height:1.65}.label{color:#777066;font-size:11px}.value{font-weight:600;overflow-wrap:anywhere}.hobbies{display:flex;flex-wrap:wrap;gap:5px;margin-top:13px}.tag{font-size:10px;padding:5px 8px;border:1px solid #25241f40;border-radius:30px;background:#ffffff60}
+.foot{margin-top:45px;padding-top:17px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:20px;color:var(--muted);font-size:11px;line-height:1.8}.foot b{color:var(--ink);font:12px 'DM Mono'}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr .8fr}}
+@media(max-width:620px){.page{padding:18px 15px 55px}.hero{grid-template-columns:1fr;padding:44px 0 30px;gap:18px}h1{font-size:58px}.metrics{grid-template-columns:1fr}.metric{border-right:0;border-bottom:1px solid var(--line)}.metric:last-child{border:0}.cards{grid-template-columns:1fr}.section{flex-direction:column;gap:8px}#map{height:420px}.foot{flex-direction:column}}
+</style></head>
+<body><main class="page">
+<header class="mast"><strong>KDU DESIGN / PEOPLE MAP</strong><span class="issue">VOL. 02 — 2026</span></header>
+<section class="hero"><div><div class="kicker">WHERE WE ARE · WHO WE ARE</div><h1>우리의<br><span>거리 지도.</span></h1></div><p class="intro">서로 다른 곳에서 출발해 한 공간에서 만난 우리. 각자의 거주 지역과 학교까지의 거리, 취향과 소중한 것을 지도 위에 기록했습니다.</p></section>
+<section class="metrics"><div class="metric"><small>지도에 담긴 사람</small><b>15</b><span>PEOPLE</span></div><div class="metric"><small>서로 다른 광역 지역</small><b>4</b><span>AREAS</span></div><div class="metric"><small>거리 기준점</small><b>01</b><span>KDU CAMPUS</span></div></section>
+<div class="section"><h2>01 / 우리가 사는 곳</h2><p>MARKERS · KYUNGDONG UNIVERSITY METRO CAMPUS</p></div>
+<div class="mapwrap"><div class="maphead"><b>거주 지역 지도</b><span>마커를 선택하면 학생 정보를 볼 수 있어요</span></div><div id="map"></div><div class="legend"><span><i style="background:#f06b43"></i>학생 거주 지역</span><span><i style="background:#25241f"></i>경동대학교 메트로폴캠퍼스</span></div></div>
+<p class="mapnote">※ 거리는 경동대학교 메트로폴캠퍼스에서 각 시·구 중심 좌표까지의 직선거리 추정값입니다. 실제 집 주소나 도로 이동 거리와는 다를 수 있습니다. 지도에는 시·구 단위의 대략적인 위치만 표시합니다.</p>
+<section class="profiles"><div class="section"><h2>02 / 각자의 이야기</h2><p>PROFILE INDEX · HOBBY / TREASURE / GENDER</p></div><div class="cards" id="cards"></div></section>
+<footer class="foot"><div><b>KDU DESIGN — PEOPLE MAP</b><br>서로 다른 출발점과 취향이 모여 하나의 지도가 됩니다.</div><div>자료: 제공된 학생 정보 PDF<br>거주지는 시·구 단위로 축약했으며, 성별 미기재 항목은 추측하지 않았습니다.</div></footer>
+</main>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const campus={name:"경동대학교 메트로폴캠퍼스",lat:37.8231,lon:127.0691};
+const people=[
+{name:"박종석",area:"경기 · 의정부시",lat:37.7381,lon:127.0337,hobbies:["일렉기타","영화감상"],treasure:"나",gender:"미기재"},
+{name:"박준영",area:"경기 · 의정부시",lat:37.7381,lon:127.0337,hobbies:["피파"],treasure:"김보라",gender:"미기재"},
+{name:"강민서",area:"서울 · 노원구",lat:37.6542,lon:127.0568,hobbies:["쿠리만쥬 인형 구매","영화 시청","음악 감상"],treasure:"엄마",gender:"여자"},
+{name:"박정빈",area:"경남 · 거제시",lat:34.8808,lon:128.6211,hobbies:["노래듣기"],treasure:"나 ^.....^",gender:"여자"},
+{name:"김나림",area:"경기 · 동두천시",lat:37.9035,lon:127.0606,hobbies:["그림","음악","운동","애니"],treasure:"나라고 나",gender:"미기재"},
+{name:"김보라",area:"경기 · 의정부시",lat:37.7381,lon:127.0337,hobbies:["공포 보기"],treasure:"김복돌",gender:"여자"},
+{name:"김승기",area:"경기 · 구리시",lat:37.5943,lon:127.1296,hobbies:["네줄기타"],treasure:"바로바로 나!",gender:"남자"},
+{name:"문민희",area:"경기 · 남양주시",lat:37.6360,lon:127.2165,hobbies:["게임"],treasure:"가족, 망고, 여름",gender:"여자"},
+{name:"민제희",area:"강원 · 춘천시",lat:37.8813,lon:127.7298,hobbies:["게임","운동","기깔나게 자기"],treasure:"가족들, 이연우",gender:"미기재"},
+{name:"윤수아",area:"서울 · 송파구",lat:37.5145,lon:127.1060,hobbies:["기타","애니","음악듣기"],treasure:"동생",gender:"여자"},
+{name:"이지민",area:"경기 · 하남시",lat:37.5393,lon:127.2148,hobbies:["독서"],treasure:"가족",gender:"여자"},
+{name:"정유림",area:"서울 · 동대문구",lat:37.5744,lon:127.0396,hobbies:["콘서트 관람"],treasure:"우리 엄마, 이성열 미모",gender:"여자"},
+{name:"최윤영",area:"서울 · 도봉구",lat:37.6688,lon:127.0471,hobbies:["음악 감상 및 연주","통기타","일렉"],treasure:"엄마",gender:"여자"},
+{name:"최윤지",area:"경기 · 포천시",lat:37.8949,lon:127.2003,hobbies:["우쿨렐레","뜨개질"],treasure:"건강",gender:"여자"},
+{name:"신단하",area:"경기 · 의정부시",lat:37.7381,lon:127.0337,hobbies:["위시 사랑하기"],treasure:"동생",gender:"여자"}
+];
+function distance(a,b){const rad=x=>x*Math.PI/180,R=6371,dLat=rad(b.lat-a.lat),dLon=rad(b.lon-a.lon),x=Math.sin(dLat/2)**2+Math.cos(rad(a.lat))*Math.cos(rad(b.lat))*Math.sin(dLon/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+people.forEach(p=>p.km=distance(campus,p).toFixed(1));
+document.getElementById("cards").innerHTML=people.map((p,i)=>'<article class="card"><div class="cardtop"><div class="avatar">'+p.name[0]+'</div><div><h3>'+p.name+'</h3><div class="place">'+p.area+'</div></div><div class="dist">'+p.km+' km<small>학교까지 직선거리</small></div></div><div class="info"><span class="label">거주 지역</span><span class="value">'+p.area+'</span><span class="label">아끼는 것</span><span class="value">'+p.treasure+'</span><span class="label">성별</span><span class="value">'+p.gender+'</span></div><div class="hobbies">'+p.hobbies.map(h=>'<span class="tag">'+h+'</span>').join("")+'</div></article>').join("");
+const map=L.map("map",{scrollWheelZoom:false}).setView([37.74,127.15],8);
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+const campusIcon=L.divIcon({className:"",html:'<div style="width:18px;height:18px;border-radius:50%;background:#25241f;border:3px solid white;box-shadow:0 1px 6px #0005"></div>',iconSize:[18,18],iconAnchor:[9,9]});
+L.marker([campus.lat,campus.lon],{icon:campusIcon}).addTo(map).bindPopup('<b>'+campus.name+'</b><br>거리 계산 기준점');
+const colors=["#f06b43","#4f8198","#9a7d45","#78916a","#b07891"];
+const groups={};
+people.forEach((p,i)=>{const key=p.area;if(!groups[key])groups[key]=[];groups[key].push({...p,index:i})});
+Object.values(groups).forEach((group,g)=>group.forEach((p,j)=>{const angle=2*Math.PI*j/group.length,r=group.length>1?0.012:0;const lat=p.lat+Math.sin(angle)*r,lon=p.lon+Math.cos(angle)*r;const icon=L.divIcon({className:"",html:'<div class="pin" style="background:'+colors[g%colors.length]+'"><span>'+(p.index+1)+'</span></div>',iconSize:[27,27],iconAnchor:[13,26]});L.marker([lat,lon],{icon}).addTo(map).bindPopup('<b>'+p.name+'</b><br>'+p.area+'<br>학교까지 약 '+p.km+' km<br>취미: '+p.hobbies.join(", ")+'<br>가장 아끼는 것: '+p.treasure+'<br>성별: '+p.gender)}));
+</script></body></html>
